@@ -1,0 +1,32 @@
+PANDUAN MEMASANG HALAMAN LOGIN (Laravel 12 + Laragon)
+
+1. Buka Laragon, klik "Start All", lalu klik "Terminal". Pastikan PHP minimal 8.2 (cek: php -v).
+
+2. Buat proyek (di folder C:\laragon\www):
+     cd C:\laragon\www
+     composer create-project laravel/laravel login-app "^12.0"
+
+3. Salin folder app, routes, resources, dan database dari zip ini ke
+   C:\laragon\www\login-app. Pilih "Replace" jika ditanya.
+
+4. Buka file .env, ubah bagian database (baris yang diawali # hapus tanda #-nya):
+     DB_CONNECTION=mysql
+     DB_HOST=127.0.0.1
+     DB_PORT=3306
+     DB_DATABASE=login_app
+     DB_USERNAME=root
+     DB_PASSWORD=
+
+5. Buat tabel dan akun contoh:
+     cd login-app
+     php artisan migrate --seed
+   Jika ditanya membuat database login_app, pilih Yes.
+
+6. Di Laragon klik "Stop", lalu "Start All" lagi, kemudian buka:
+     http://login-app.test
+   Alternatif: jalankan "php artisan serve" lalu buka http://127.0.0.1:8000
+
+Akun contoh:
+     Email    : admin@example.com
+     Password : password123
+   Ganti atau hapus akun ini sebelum website dipakai online.
